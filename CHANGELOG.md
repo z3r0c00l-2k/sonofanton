@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Mali GPU userspace (OpenCL)
+
+- Built a hybris-patched Bionic (AOSP 11 + the eight `hybris-patches/bionic`
+  patches) and libhybris (`-Wl,-z,nodelete`) so glibc processes can drive the
+  stock r38p0 blob.
+- Verified OpenCL 3.0 compute on the Mali-G78: `test_opencl` succeeds and
+  Immich's ArmNN GpuAcc backend runs CLIP visual and `buffalo_l` models.
+- Documented the container recipe (`pid: host`, `/dev/mali0`, patched
+  `/system`, `/etc/ld.so.preload` mask) and the thermal envelope in
+  [docs/linux/gpu.md](docs/linux/gpu.md).
+- Recorded the two failure modes: a TLS-touching preload corrupting `TP+0x28`,
+  and `dlclose` of the wrapper without `NODELETE`.
+
 ## 2026-11-25 — public repository
 
 - Published the monorepo as the public `sonofanton` repository, squashed to a

@@ -127,3 +127,19 @@ irrelevant to a reader. The designs are the durable result.
 
 **Consequence:** `docs/design/` is the public record; the change history remains
 local.
+
+## ADR-012: Vendor GPU blob through libhybris, not Mesa
+
+**Decision:** drive the stock Android `libGLES_mali.so` (r38p0) from glibc with
+libhybris and a hybris-patched Bionic userspace. Ship no GPU blob.
+
+**Why:** there is no glibc build of the vendor OpenCL, and Panfrost/Rusticl do
+not cover the vendor extensions ArmNN's GpuAcc backend relies on. The blob and
+its kernel driver are already on the device; the missing piece is a compatible
+libc and linker inside the glibc process.
+
+**Consequence:** the GPU path depends on a Bionic userspace built from AOSP with
+the hybris patches, on the blob's own `NEEDED` libraries, and on a matching
+libhybris linker plugin. It is arm64-only, compute-only (no DRM/display), and
+must be rebuilt when the Android base or the blob changes. The blob stays
+proprietary and out of the repository.

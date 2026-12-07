@@ -83,6 +83,18 @@ nested PID namespace. Containers still get their own PID namespace from runc.
 | podman 5.8.9 | works without extra setup; `--cgroup-manager cgroupfs` |
 | docker 29.9.2 | needs a **v1 `devices` cgroup** — kernel 5.4 has no device controller in cgroup v2 (5.15+). Hybrid: v2 for cpuset/cpu/io/memory/pids, v1 `devices` alongside; iptables must be switched to `iptables-legacy` (`CONFIG_NFT_NAT` is off, so nft NAT chains do not exist) |
 
+**GPU (compute only).** OpenCL 3.0 is available to glibc containers through
+libhybris and a hybris-patched Bionic root ([gpu.md](gpu.md)). A consumer needs
+`pid: host`, `/dev/mali0`, the patched `/system` and vendor `/vendor` mounts, and
+`LD_LIBRARY_PATH` / `HYBRIS_LINKER_DIR`. The kernel throttles the GPU at `G3D`
+88/95 °C, so a sustained job drops from 858 to 767 MHz.
+
+```
+cat /sys/kernel/gpu/gpu_clock /sys/kernel/gpu/gpu_busy
+cat /sys/class/thermal/thermal_zone3/temp
+cat /sys/class/thermal/cooling_device5/cur_state
+```
+
 **Docker at boot.** `linux-launch` starts it inside the mount namespace, before
 it execs `sshd`, because the `devices` cgroup must be mounted after the pivot.
 The boot entry:

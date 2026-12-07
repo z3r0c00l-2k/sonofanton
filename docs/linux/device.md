@@ -69,6 +69,26 @@ PRESENT  NAMESPACES  UTS_NS  NET_NS  CGROUPS  MEMCG  CGROUP_FREEZER  CGROUP_BPF
 `CONFIG_TMPFS_XATTR=n` is why overlayfs refuses the recovery ramfs but works on
 ext4.
 
+### GPU
+
+| item | value |
+| --- | --- |
+| GPU | Mali-G78 MP14, id `0x9202` |
+| kernel driver | `mali_kbase` r38p0-01eac0, `/dev/mali0` |
+| userspace | vendor blob r38p0 (Android/Bionic), no native glibc build |
+| OpenCL | 3.0 `v1.r38p0-01eac0-mbs2v41_…`, 14 compute units |
+| DRM / display | none |
+
+DVFS: 130–858 MHz, governor `Interactive`, table
+`130 221 312 403 494 585 676 767 858` MHz.
+
+Thermal: `thermal_zone3` is `G3D`, trips 88 °C (passive) and 95 °C (active),
+`policy=step_wise`; `cooling_device5` is `thermal-gpufreq-0` with 8 steps.
+
+Measured under a 6-minute saturated OpenCL load: 88 °C peak on `G3D`, 82–83 °C
+steady, clock at 767 MHz for most samples (858 MHz initially), `thermal-gpufreq-0`
+at state 1; CPU BIG/CP peaked at 86 °C and nothing shut down.
+
 ---
 
 ## 3. Image inventory

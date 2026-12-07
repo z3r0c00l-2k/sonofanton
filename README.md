@@ -61,7 +61,7 @@ are looking for a normal OEM-unlock guide, this is not it. Read
 |---|---|---|
 | 0 — Unlock | EUB rescue, ABL patching, keys and fuse, signing, flashing | [docs/unlock/](docs/unlock/README.md) |
 | 1 — Recovery | DT stage, Lineage recovery, vbmeta, the launcher | [docs/unlock/07-dt-and-recovery.md](docs/unlock/07-dt-and-recovery.md) |
-| 2 — Linux host | kernel, image pipeline, Debian root, Docker, services | [docs/linux/](docs/linux/README.md) |
+| 2 — Linux host | kernel, image pipeline, Debian root, Docker, services, GPU/OpenCL | [docs/linux/](docs/linux/README.md) |
 
 ## Start here
 
@@ -93,8 +93,8 @@ Does the device boot?
 
 ## Status
 
-The recovery slot runs the rebuilt kernel, Debian 13.7, SSH, Docker, and the
-documented services. The `boot` slot does not boot on this device. The remaining
+The recovery slot runs the rebuilt kernel, Debian 13.7, SSH, Docker, the
+documented services, and OpenCL compute on the Mali-G78. The `boot` slot does not boot on this device. The remaining
 open work is listed in [docs/linux/operations.md](docs/linux/operations.md) and
 [docs/status.md](docs/status.md).
 

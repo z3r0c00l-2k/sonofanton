@@ -16,6 +16,7 @@ have not unlocked the device or if it does not boot.
 | [operations.md](operations.md) | Debian root, networking, Docker limits, runbook, failures |
 | [isolation.md](isolation.md) | Root entry, namespaces, container isolation, ownership |
 | [device.md](device.md) | Measured device facts and known constraints |
+| [gpu.md](gpu.md) | Mali-G78 OpenCL: libhybris stack, container recipe, thermals |
 | [logo.md](logo.md) | Recovery logo canvas, palette, and decoder rules |
 
 ## Quickstart
@@ -39,8 +40,9 @@ The output is `out/RECOVERY_r9s_server_vN.img`, `.tar`, `.tar.md5`, and
 ## Status
 
 The kernel and image pipeline are proven on the device. The server root runs
-Debian 13.7, SSH, Docker, and the documented services. The remaining open work
-is tracked in [`operations.md`](operations.md) and the repository root.
+Debian 13.7, SSH, Docker, and the documented services. OpenCL 3.0 compute on the
+Mali-G78 is available to containers ([gpu.md](gpu.md)); display/DRM is not.
+The remaining open work is tracked in [`operations.md`](operations.md) and the repository root.
 
 ## Warnings
 

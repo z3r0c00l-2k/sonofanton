@@ -50,7 +50,8 @@ The `boot` slot is not usable on this device. Everything runs from the
    that can make the device unrecoverable.
 3. [Status](status.md) — what is actually proven on the device today.
 4. [Unlock guide](unlock/README.md) — EUB, ABL patching, keys, signing, flashing.
-5. [Linux host](linux/README.md) — kernel, image pipeline, Debian root, Docker.
+5. [Linux host](linux/README.md) — kernel, image pipeline, Debian root, Docker,
+   and OpenCL compute on the Mali GPU.
 6. [Reference](reference/versions.md) — versions, hashes, partitions, offsets.
 
 ## Designs
