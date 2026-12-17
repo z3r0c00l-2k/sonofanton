@@ -157,6 +157,6 @@ over an AOSP source build; storage on userdata, no SD card.
 ## 5. Host capacity (current)
 
 Ryzen 7 5700, 16 threads, 15 GB RAM, 55 GB free on `/home`.
-On disk: `toolchains/` 18 GB (upstream LLVM 21.1.0 and Android clang r547379,
-kept for a future CFI-enforcement build), `build/` 3.9 GB (regenerable),
-`out/` 897 MB, `baseline/` 193 MB, `sources/` 1.4 GB.
+On disk: `build/` 3.9 GB (regenerable), `out/` 897 MB, `baseline/` 193 MB,
+`sources/` 1.4 GB. Standalone toolchains (about 15 GB when unpacked) are
+fetched on demand with `tools/fetch-toolchains.sh` ([toolchains.md](toolchains.md)).

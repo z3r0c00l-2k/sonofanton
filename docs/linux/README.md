@@ -12,6 +12,7 @@ have not unlocked the device or if it does not boot.
 | Page | Contents |
 |---|---|
 | [build.md](build.md) | Full recovery build: Lineage tree, patches, build, inject, sign, package |
+| [toolchains.md](toolchains.md) | Standalone LLVM and Android clang downloads for host builds |
 | [architecture.md](architecture.md) | Device, boot chain, kernel, image packaging |
 | [operations.md](operations.md) | Debian root, networking, Docker limits, runbook, failures |
 | [isolation.md](isolation.md) | Root entry, namespaces, container isolation, ownership |
@@ -23,6 +24,9 @@ have not unlocked the device or if it does not boot.
 
 Everything below runs from the `linux/` directory. `sources/`, `toolchains/`,
 `build/`, `out/` images, and `keys/` are deliberately not in the repository.
+`toolchains/` is fetched with `tools/fetch-toolchains.sh`
+([toolchains.md](toolchains.md)); the full recovery build uses the LineageOS
+tree's own clang.
 
 ```bash
 cd linux

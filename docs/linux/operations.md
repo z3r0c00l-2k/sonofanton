@@ -183,6 +183,7 @@ drops to that user. Changing it (for example while trying userns-remap) produces
 | `tools/package_odin.sh` | ustar + md5 footer, deterministic hash |
 | `tools/build-recovery.sh` | build → inject → sign → verify → package in one step |
 | `tools/prepare-tree.sh` | clone/pin the Samsung projects, fix the HAL layout, apply `patches/lineage-tree` |
+| `tools/fetch-toolchains.sh` | download standalone LLVM 21.1.0 and Android clang r547379 into `toolchains/` |
 | `tools/build-kernel.sh` | pinned toolchain, delta merge, config gate, build |
 | `tools/verify_kernel.py` | config delta + single vermagic, host-side |
 | `tools/check_cfi_jt.py` | verifies every module exports `__cfi_check` |
@@ -236,6 +237,9 @@ TOOLCHAIN=$PWD/toolchains/LLVM-21.1.0-Linux-X64 JOBS=6 tools/build-kernel.sh
 python3 tools/verify_kernel.py
 python3 tools/check_cfi_jt.py                     # see section 4
 ```
+
+`toolchains/` is not in the repository; `tools/fetch-toolchains.sh` restores
+the standalone toolchains ([toolchains.md](toolchains.md)).
 
 **Repack and sign**
 

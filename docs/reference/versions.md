@@ -40,6 +40,8 @@ tool: [CREDITS](../../CREDITS.md).
 | houston | `halal-beef/houston-pub` @ `ec3135de1837cd27f8cf3e512933179fd4c849d7` |
 | avbtool | vendored from AOSP `external/avb` (Apache-2.0) |
 
+Standalone toolchain downloads: [toolchains.md](../linux/toolchains.md).
+
 ## Firmware families
 
 | Family | Use |

@@ -22,7 +22,9 @@ root launcher for the r9s (SM-G990E). The full guide lives in
 credential.
 
 `sources/`, `toolchains/`, `build/`, `out/` images, and `keys/` are ignored and
-must be fetched or generated locally.
+must be fetched or generated locally. `tools/fetch-toolchains.sh` downloads the
+standalone LLVM and Android clang toolchains
+([docs/linux/toolchains.md](../docs/linux/toolchains.md)).
 
 ## Quickstart
 

@@ -72,7 +72,9 @@ caught this.
 
 **Toolchain** — the LOS kernel was built with Android clang **r563880 (21.0.0)**,
 LLD 21.0.0 (from the kernel banner). That exact prebuilt is not published on
-`prebuilts/clang/host/linux-x86` `main` (404; main tops out at r547379).
+`prebuilts/clang/host/linux-x86` `main` (404; main tops out at r547379, the
+standalone prebuilt in [toolchains.md](toolchains.md)). The LineageOS tree ships
+it as `prebuilts/clang/host/linux-x86/clang-r563880c`.
 
 **The CFI finding.** With clang 23 the kernel panicked at 5.9 s, in
 `s3c2410_wdt`, at `__cfi_check_fail`. 30 of 272 modules lacked

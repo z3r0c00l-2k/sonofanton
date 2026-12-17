@@ -65,6 +65,11 @@ incremental runs at `-j8` after touching recovery UI sources and the kernel
 config. `-j8` has been reliable; `soong_build` peaks near 10 GiB, so higher job
 counts risk the OOM killer on a 15 GiB host.
 
+Standalone host toolchains are not in the repository. `tools/fetch-toolchains.sh`
+downloads LLVM 21.1.0 and Android clang r547379
+([toolchains.md](toolchains.md)). The full recovery build uses the LineageOS
+tree's own prebuilt `clang-r563880c`.
+
 ## 3. LineageOS tree
 
 ```bash

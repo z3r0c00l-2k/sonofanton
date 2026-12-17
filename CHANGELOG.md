@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — toolchains fetched on demand
+
+- Removed the 15 GB `linux/toolchains/` working set.
+- Added `linux/tools/fetch-toolchains.sh` and `docs/linux/toolchains.md` with
+  pinned downloads for LLVM 21.1.0 and AOSP Android clang r547379.
+
 ## 2026-12-07 — Mali GPU userspace (OpenCL)
 
 - Built a hybris-patched Bionic (AOSP 11 + the eight `hybris-patches/bionic`
