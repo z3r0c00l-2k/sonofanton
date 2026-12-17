@@ -50,3 +50,10 @@ __pycache__/
 
 # Keep the published fingerprint ledger
 !linux/out/SHA256SUMS
+
+# Local-only device workspace (never publish)
+/backups/
+/openspec/
+/.openspec-store/
+/private/
+/tools/thor-gui-*/
